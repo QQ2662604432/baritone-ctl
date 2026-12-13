@@ -5,3 +5,7 @@ run/
 logs/
 *.log
 *.class
+__pycache__/
+.venv/
+memory.json
+.DS_Store

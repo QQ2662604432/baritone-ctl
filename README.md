@@ -115,9 +115,9 @@ gradle build          # 或用 TUNA 镜像装的 gradle
 
 ## 4. 与服务器/登录的关系
 
-本 mod 不处理登录与连接：离线登录用启动参数（`--username Blackfubuki
+本 mod 不处理登录与连接：离线登录用启动参数（`--username YOUR_ACCOUNT
 --accessToken 0`），自动连服用 `--quickPlayMultiplayer 127.0.0.1:25565`，
-具体见《部署方案.md》。
+账号名和服务器地址都在 `scripts/run-client.sh` 里用环境变量覆盖。
 
 ## 5. 排障
 
@@ -137,10 +137,14 @@ gradle build          # 或用 TUNA 镜像装的 gradle
 
 | 要改什么 | 怎么改 | 默认 |
 |---|---|---|
-| 离线账号名 | `NAME=你的名字 ./scripts/run-client.sh` | `Blackfubuki` |
-| 服务器地址 | `SERVER=1.2.3.4:25565 ./scripts/run-client.sh` | `127.0.0.1:25565` |
+| 离线账号名 | `NAME=你的名字 ./scripts/run-client.sh` | `YOUR_ACCOUNT` |
+| 服务器地址 | `SERVER=你的地址:25565 ./scripts/run-client.sh` | `127.0.0.1:25565`（本地隧道口） |
 | 控制 socket 路径 | 启动客户端前 `export BARITONE_CTL_SOCKET=/你的/路径.sock` | `/tmp/baritone-ctl.sock` |
 | Baritone jar | 编译期放 `libs/baritone.jar`，运行期放游戏 `mods/` | — |
+
+> 仓库里的账号名、地址一律是占位符（`YOUR_ACCOUNT` / `YOUR_SERVER` / `~/shelf/...`）。
+> 跑起来之前先按上表改成你自己的环境；`127.0.0.1:25565` 只是"本地隧道口"，
+> 真实服务器地址放在你自己的启动脚本或 `~/.ssh/config` 里，不进仓库。
 
 要动代码的地方：
 
