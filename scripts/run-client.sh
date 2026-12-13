@@ -14,9 +14,9 @@
 set -euo pipefail
 
 MC="${MC:-$HOME/mc263}"
-JAVA="${JAVA:-$HOME/jdk-25/bin/java}"
+JAVA="${JAVA:-$HOME/jdk-25.0.5.1+2/bin/java}"
 ASSET_INDEX="${ASSET_INDEX:-34}"
-NAME="${NAME:-YOUR_ACCOUNT}"
+NAME="${NAME:-Blackfubuki}"
 UUID="${UUID:-11111111-2222-3333-4444-555555555555}"
 SERVER="${SERVER:-127.0.0.1:25565}"
 DISPLAY="${DISPLAY:-:99}"
