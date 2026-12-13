@@ -128,3 +128,28 @@ gradle build          # 或用 TUNA 镜像装的 gradle
 | 收到 `client not in game` | 客户端还在标题屏/没进服务器，稍等再试 |
 | `chat` 成功但服务器无反应 | 服务器开了 enforce-secure-profile 且不接受未签名聊天；离线服务器一般无此问题，见部署方案 §9 |
 | socket 被旧进程占用 | 启动脚本会先删旧 socket 文件 |
+
+## 改成你自己的环境
+
+> 项目还在测试阶段，op 名、字段和文件结构都可能变。
+
+大部分已经用环境变量参数化，不用改代码：
+
+| 要改什么 | 怎么改 | 默认 |
+|---|---|---|
+| 离线账号名 | `NAME=你的名字 ./scripts/run-client.sh` | `Blackfubuki` |
+| 服务器地址 | `SERVER=1.2.3.4:25565 ./scripts/run-client.sh` | `127.0.0.1:25565` |
+| 控制 socket 路径 | 启动客户端前 `export BARITONE_CTL_SOCKET=/你的/路径.sock` | `/tmp/baritone-ctl.sock` |
+| Baritone jar | 编译期放 `libs/baritone.jar`，运行期放游戏 `mods/` | — |
+
+要动代码的地方：
+
+- `build.gradle`：fabric-loom 1.20.1 + mojmap，Gradle 9.x + JDK 25。换 loom 版本时
+  `useOfficialMojangMappings()` 可能要跟着改。
+- `Ops.java` 顶部的判定常量：`WATCH_ANGLE_DEG=60` / `VIEW_ANGLE_DEG=51` /
+  `NIGHT_START_TICK=12500` / `NIGHT_END_TICK=23500` / `TICKS_PER_DAY=24000`。
+- 调试播报触发词（`调试开` / `调试关` / `!debug on` / `!debug off`）在 `Ops.java` 的聊天捕获里。
+
+**注意**：本仓库假设客户端跑在一台机器、大脑跑在另一台（大脑走 SSH 隧道）。
+机器够强想全跑本机的话，见 `bot-brain/README.md` 的"本地跑"一节。
+
