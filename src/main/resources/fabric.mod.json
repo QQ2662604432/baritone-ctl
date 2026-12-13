@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "baritone-ctl",
+  "version": "0.1.0",
+  "name": "Baritone CTL",
+  "description": "NDJSON unix-socket control channel for a Baritone-driven vanilla client (protocol 777, mirrors the Rust bot control channel).",
+  "authors": ["chiba"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "horizon.ctl.CtlMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3"
+  },
+  "suggests": {
+    "baritone-meteor": ">=26.3"
+  }
+}

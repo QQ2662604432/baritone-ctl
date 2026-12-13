@@ -1,0 +1,38 @@
+// Plain Java build — deliberately NO fabric-loom.
+//
+// Why: MC 26.3 ships unobfuscated. Its version JSON has only `client` and `server`
+// downloads (no `client_mappings`), and Fabric's intermediary for 26.3 is an empty
+// mapping file. loom therefore cannot set up Minecraft at all:
+//     "Failed to find official mojang mappings for 26.3"
+// Since the vanilla jar is already in official (mojmap) names — the same namespace
+// Baritone's jar was built in (its remapJar reported "empty remap path") — we
+// compile straight against the vanilla jar and skip mappings and remapping.
+
+plugins {
+    id 'java'
+}
+
+version = project.mod_version
+base {
+    archivesName = project.maven_group
+}
+
+def mcHome = System.getProperty('user.home') + '/mc263'
+
+dependencies {
+    // The unobfuscated 26.3 client jar.
+    compileOnly files("$mcHome/versions/26.3.jar")
+    // Its libraries (LWJGL, log4j, ...) for any type that appears in MC signatures.
+    compileOnly fileTree(dir: "$mcHome/libraries", include: '**/*.jar')
+    // Fabric loader provides net.fabricmc.api.ClientModInitializer / EnvType / Environment.
+    compileOnly files("$mcHome/libs/fabric-loader-0.19.5.jar")
+    // Baritone's API — compile time only; the jar itself must sit in mods/ at runtime.
+    compileOnly files('libs/baritone.jar')
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
